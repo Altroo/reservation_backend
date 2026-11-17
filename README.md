@@ -76,3 +76,7 @@ python -m pytest --cov
 ## Portfolio Note
 
 The repository is public for portfolio review. Screenshots are redacted, and sensitive production values are intentionally hidden.
+
+
+### Meaning-aware writing and saved Hilton PDF text (3.16.4)
+The private signed gateway uses Groq when `reservation` is selected in its `AI_GROQ_APPLICATIONS` setting. Credentials stay only in the gateway environment. Original text, lists, values and names are preserved; suggestions remain reviewable. Hilton cost labels and manual line descriptions are prepared in durable cache rows on save, including bulk line replacements, and translated asynchronously by Celery. Printing reads stored text only. Existing workers and beat drain the queue every minute and retain quota waits without blocking saves. Run `python manage.py translate_pdf_content` to queue historical Hilton content, or `--status` to inspect progress. Unrelated chat AI remains disabled.

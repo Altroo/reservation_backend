@@ -34,9 +34,10 @@ class TranslateView(APIView):
         serializer.is_valid(raise_exception=True)
         values = serializer.validated_data
         texts = values["texts"]
-        translated = AiAssistantClient().translate_many(
-            texts, target_language=values["target_language"], context="report_pdf"
-        )
+        from .pdf_translation import load_pdf_translations
+        from .pdf_sources import NAMESPACE, specifications
+        translated = load_pdf_translations(NAMESPACE, specifications(texts), values["target_language"])
+
         return Response(
             {"translations": [translated.get(text, text) for text in texts]}
         )

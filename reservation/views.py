@@ -928,6 +928,12 @@ class HiltonReportBaseView(APIView):
             ]
         )
 
+        # bulk_create bypasses post_save: prepare text within the same transaction.
+        from ai_assistant.pdf_translation import ensure_sources, translation_enabled
+        from ai_assistant.pdf_sources import NAMESPACE, specifications
+        if translation_enabled():
+            ensure_sources(NAMESPACE, specifications([line.get("description", "").strip() for line in manual_lines]))
+
     @staticmethod
     def _get_report(pk: int) -> HiltonReport:
         try:

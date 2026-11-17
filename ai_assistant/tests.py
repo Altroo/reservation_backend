@@ -127,8 +127,8 @@ def test_print_batch_authentication_limits_and_preserved_input():
         email="print@example.test", password="Test-2026-password"
     )
     client.force_authenticate(user)
-    with patch.object(
-        AiAssistantClient, "translate_many", return_value={"Travaux": "Works"}
+    with patch(
+        "ai_assistant.pdf_translation.load_pdf_translations", return_value={"Travaux": "Works"}
     ) as translate:
         result = client.post(
             url, {"texts": ["Travaux", ""], "target_language": "en"}, format="json"

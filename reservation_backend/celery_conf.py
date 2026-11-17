@@ -18,12 +18,16 @@ app.conf.accept_content = ["json"]
 app.autodiscover_tasks(
     packages=[
         "account.tasks",
+        "ai_assistant.tasks",
         "reservation.tasks",
         "notification.tasks",
     ]
 )
 
 app.conf.beat_schedule = {
+    "prepare-pending-pdf-translations": {
+        "task": "ai_assistant.translate_pending_pdf_texts", "schedule": 60.0,
+    },
     "check-reservation-reminders-every-minute": {
         "task": "notification.tasks.check_reservation_reminders",
         "schedule": crontab(),  # every minute
