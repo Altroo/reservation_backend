@@ -186,3 +186,12 @@ def test_daily_quota_retry_is_preserved(settings):
         with pytest.raises(Throttled) as caught:
             AiAssistantClient().assist(action="fix_grammar",text="Texte")
     assert caught.value.wait==86400
+
+
+
+def test_french_pdf_uses_original_source_before_reading_translation_rows():
+    value = "Location STORE N° 42"
+    with patch.object(PdfTextTranslation.objects, "filter") as lookup:
+        assert load_pdf_translations("casa_di_lusso", [source(value)], "fr") == {value: value}
+
+    lookup.assert_not_called()
