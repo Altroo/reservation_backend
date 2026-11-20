@@ -991,6 +991,14 @@ msgstr "This item cannot be deleted because it is used in other documents. Use a
 msgid "Requête ralentie. Réessayez dans %(wait)d seconde(s)."
 msgstr "Request throttled. Retry in %(wait)d second(s)."
 
+#, python-format
+msgid "Requête ralentie. Réessayez dans %(duration)s."
+msgstr "Request throttled. Try again in %(duration)s."
+
+msgid "Requête ralentie. Réessayez plus tard."
+msgstr "Request throttled. Try again later."
+
+
 #: .\reservation_backend\utils.py
 msgid "Requête invalide"
 msgstr "Bad request"
